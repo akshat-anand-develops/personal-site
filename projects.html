@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>projects - Akshat Anand</title>
   <meta name="description" content="Projects by Akshat Anand.">
+  <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
   <nav>
@@ -23,22 +25,22 @@
       power demand?
       <a href="https://github.com/akshat-anand-develops/ai-gas-demand-pitch">code</a>,
       <a href="https://github.com/akshat-anand-develops/ai-gas-demand-pitch/blob/HEAD/deck/ET_AI_Gas_Pitch.pdf">deck</a>
-      <details>
-        <summary><img src="img/gas-by-state.png" width="1280" height="711" alt="Line chart of gas burned for power in six data center states, 2015 to 2025"></summary>
-        <p>Gas burned for power in data center states.</p>
-      </details>
+      <a class="thumb" href="img/gas-by-state.png" data-caption="Gas burned for power in data center states."><img src="img/gas-by-state.png" width="84" height="56" alt="Line chart of gas burned for power in six data center states, 2015 to 2025"></a>
     </li>
     <li>
       <strong>EPL Moneyball</strong>: my own xG model to find undervalued
       Premier League players.
       <a href="https://github.com/akshat-anand-develops/epl-moneyball">code</a>
-      <details>
-        <summary><img src="img/shot-map.png" width="724" height="648" alt="Shot map for Rayan Cherki, Premier League 2025/26"></summary>
-        <p>Rayan Cherki's non-penalty shots, 2025/26. Bigger dot, higher xG.</p>
-      </details>
+      <a class="thumb" href="img/shot-map.png" data-caption="Rayan Cherki's non-penalty shots, 2025/26. Bigger dot, higher xG."><img src="img/shot-map.png" width="84" height="56" alt="Shot map for Rayan Cherki, Premier League 2025/26"></a>
     </li>
   </ul>
 
-  <footer>Go Jackets.</footer>
+  <footer>tip: press h / e / p / s</footer>
+
+  <!-- the full-size image opens in here -->
+  <dialog id="viewer" aria-label="full-size image">
+    <button type="button" aria-label="close image"><img alt=""></button>
+    <p></p>
+  </dialog>
 </body>
 </html>

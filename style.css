@@ -1,18 +1,10 @@
-/* navy text, blue links, gold underlines */
 :root {
-  color-scheme: light dark;
-  --bg: #ffffff;
-  --text: #1c2733;
-  --link: #1f5fa8;
-  --gold: #b3a369;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14181d;
-    --text: #d9dcdf;
-    --link: #8fbdf0;
-  }
+  color-scheme: dark;
+  --bg: #14181d;
+  --text: #d9dcdf;
+  --muted: #8f98a2;
+  --link: #8fbdf0;
+  --gold: #b3a369; /* georgia tech gold */
 }
 
 body {
@@ -54,7 +46,7 @@ nav a[aria-current] {
 
 /* the page you're on */
 nav a[aria-current] {
-  color: var(--text);
+  color: var(--gold);
 }
 
 h1 {
@@ -81,55 +73,153 @@ li {
   margin-bottom: 14px;
 }
 
+.muted {
+  color: var(--muted);
+}
+
 .links a {
   display: inline-block;
   margin-right: 16px;
   padding: 4px 0;
 }
 
+/* my name is a button that looks like plain text */
+#name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+#name:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+#ball {
+  display: none;
+  position: fixed;
+  bottom: 12px;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #ball.rolling {
+    display: block;
+    animation: roll 2.6s linear;
+  }
+}
+
+@keyframes roll {
+  from { transform: translateX(-40px) rotate(0deg); }
+  to { transform: translateX(100vw) rotate(1440deg); }
+}
+
+/* experience: name and role on the left, date on the right */
+.jobs li {
+  margin-bottom: 20px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+
+.top .muted {
+  flex-shrink: 0;
+}
+
+.jobs b {
+  color: var(--gold);
+}
+
 .projects li {
   margin-bottom: 32px;
 }
 
-/* project thumbnails: click to expand, no javascript */
-details {
+.thumb {
+  display: block;
+  width: fit-content;
   margin-top: 10px;
-}
-
-summary {
-  display: inline-block;
-  list-style: none;
   cursor: zoom-in;
 }
 
-summary::-webkit-details-marker {
-  display: none;
-}
-
-summary img {
+.thumb img {
   display: block;
-  width: 84px;
-  height: 56px;
   object-fit: cover;
+  border: 1px solid #46505b;
+  border-radius: 5px;
 }
 
-details[open] summary {
+.thumb:hover img {
+  border-color: var(--gold);
+}
+
+/* full-size image */
+#viewer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 20px;
+  border: 0;
+  background: rgba(8, 10, 12, 0.92);
+  color: var(--text);
   cursor: zoom-out;
 }
 
-details[open] summary img {
-  width: auto;
-  max-width: 100%;
-  max-height: 420px;
-  height: auto;
+#viewer[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-details p {
-  margin: 8px 0 0;
+#viewer button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-out;
+}
+
+#viewer img {
+  display: block;
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 5px;
+}
+
+#viewer p {
+  margin: 12px 0 0;
   font-size: 15px;
 }
 
 footer {
   margin-top: 72px;
+  color: var(--muted);
   font-size: 15px;
+}
+
+/* phones: date goes under the name */
+@media (max-width: 600px) {
+  .top,
+  .top span {
+    display: block;
+  }
+}
+
+/* no keyboard, no tip */
+@media (hover: none) and (pointer: coarse) {
+  footer {
+    visibility: hidden;
+  }
 }

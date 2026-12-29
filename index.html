@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Akshat Anand</title>
   <meta name="description" content="Akshat Anand, finance student at Georgia Tech.">
+  <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
   <nav>
@@ -15,7 +17,7 @@
     <a href="shelf.html">shelf</a>
   </nav>
 
-  <h1>Akshat Anand</h1>
+  <h1><button id="name" type="button">Akshat Anand</button></h1>
 
   <p>
     I'm Akshat, a finance student at Georgia Tech (class of 2029). This summer
@@ -23,13 +25,31 @@
     soccer.
   </p>
 
+  <p class="muted">
+    now: building an xG model for the Premier League, reading a few
+    <a href="shelf.html">substacks</a>.
+  </p>
+
   <p class="links">
-    <a href="resume.pdf">resume</a>
     <a href="mailto:akshat.anandforbusiness@gmail.com">email</a>
     <a href="https://linkedin.com/in/akshat-anand-ATL">linkedin</a>
     <a href="https://github.com/akshat-anand-develops">github</a>
   </p>
 
-  <footer>Go Jackets.</footer>
+  <footer>tip: press h / e / p / s</footer>
+
+  <!-- rolls across the bottom of the screen when you click my name -->
+  <svg id="ball" viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="19" fill="#f2f2f2"/>
+    <g fill="#1c2733" stroke="#1c2733" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M20 13l6.7 4.8-2.6 7.9h-8.2l-2.6-7.9z"/>
+      <path d="M20 13V7M26.7 17.8l5.7-1.9M24.1 25.7l3.5 4.9M15.9 25.7l-3.5 4.9M13.3 17.8l-5.7-1.9"/>
+      <path d="M15 3l5 4 5-4a18 18 0 0 0-10 0z"/>
+      <path d="M34.700 10l-2.300 5.900 5.300 3.500a18 18 0 0 0-3-9.400z"/>
+      <path d="M33.900 31.400l-6.300-.8-1.700 6.100a18 18 0 0 0 8-5.300z"/>
+      <path d="M6.100 31.400l6.300-.8 1.700 6.100a18 18 0 0 1-8-5.300z"/>
+      <path d="M5.300 10l2.300 5.900-5.300 3.500a18 18 0 0 1 3-9.400z"/>
+    </g>
+  </svg>
 </body>
 </html>
