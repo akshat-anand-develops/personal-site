@@ -173,22 +173,6 @@ if (email) {
   });
 }
 
-const clock = document.getElementById('clock');
-
-if (clock) {
-  const tick = () => {
-    const time = new Date().toLocaleTimeString('en-US', {
-      timeZone: 'America/New_York',
-      hour: 'numeric',
-      minute: '2-digit',
-    });
-    clock.textContent = `atlanta, ${time.toLowerCase()}`;
-    // wait until the next minute starts
-    setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
-  };
-  tick();
-}
-
 // click my name: the ball rolls across once (the animation is in style.css)
 const ball = document.getElementById('ball');
 

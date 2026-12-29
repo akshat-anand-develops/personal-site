@@ -7,6 +7,7 @@
   --gold: #b3a369; /* georgia tech gold */
   --line: #46505b;
   --pick: #28303a;
+  --tile: #20262d;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
@@ -147,18 +148,67 @@ li {
   }
 }
 
-#chart {
-  display: block;
-  width: 100%;
-  height: 48px;
+/* split-flap line. everything is in em, so it shrinks to fit on phones */
+#flap {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
   margin-bottom: 20px;
-  fill: none;
-  stroke: var(--text);
-  opacity: 0.4;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: min(21px, 4.75vw);
+  line-height: 1.5;
 }
 
-#chart path {
-  vector-effect: non-scaling-stroke;
+#word {
+  display: flex;
+  gap: 0.08em;
+}
+
+.tile {
+  position: relative;
+  width: 0.77em;
+  height: 1.5em;
+  border-radius: 2px;
+  background: var(--tile);
+  text-align: center;
+}
+
+/* the split across the middle */
+.tile::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--bg);
+  opacity: 0.6;
+}
+
+/* read out loud by screen readers, not shown */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* dot grid behind the home page. clicks and text selection go right through */
+#dots {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* if it doesn't fit next to the time, it moves down in one piece */
+#nyse {
+  display: inline-block;
 }
 
 #email {
@@ -450,19 +500,10 @@ footer {
   .projects li:nth-child(2) { animation-delay: 0.12s; }
   .projects li:nth-child(3) { animation-delay: 0.18s; }
   .projects ~ footer { animation-delay: 0.24s; }
-
-  #chart {
-    animation: draw 1.4s 0.15s ease-out backwards;
-  }
 }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(6px); }
-}
-
-@keyframes draw {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
 }
 
 /* experience rows: a gold line and a small nudge to the right */
@@ -504,6 +545,7 @@ footer {
   --gold: #ffffff;
   --line: #4a4a4a;
   --pick: #3a2500;
+  --tile: #1c1c1c;
   --mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
 }
 
@@ -546,6 +588,11 @@ footer {
   letter-spacing: -0.045em;
 }
 
+.terminal .tile {
+  border-radius: 0;
+}
+
+.terminal #dots,
 .terminal body::before {
   display: none;
 }

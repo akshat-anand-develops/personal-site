@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,700&amp;family=JetBrains+Mono&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+  <script src="home.js" defer></script>
   <script>
     // here and not in site.js so the page never flashes the wrong colors
     try {
@@ -28,10 +29,12 @@
 
   <h1 class="name"><button id="name" type="button"><span>Akshat</span> <span>Anand</span></button></h1>
 
-  <!-- not real data, just a line going up -->
-  <svg id="chart" viewBox="0 0 640 48" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 41 L10 41 L20 40 L30 40 L40 40 L50 42 L60 42 L70 38 L80 36 L90 33 L100 32 L110 31 L120 31 L130 36 L140 33 L150 31 L160 30 L170 34 L180 38 L190 40 L200 39 L210 37 L220 35 L230 33 L240 33 L250 31 L260 29 L270 30 L280 24 L290 22 L300 19 L310 21 L320 23 L330 23 L340 23 L350 21 L360 19 L370 20 L380 22 L390 23 L400 18 L410 20 L420 18 L430 17 L440 20 L450 19 L460 14 L470 19 L480 19 L490 18 L500 19 L510 16 L520 15 L530 17 L540 13 L550 10 L560 7 L570 2 L580 2 L590 2 L600 5 L610 2 L620 4 L630 4 L640 7"/>
-  </svg>
+  <!-- home.js cycles the word. the hidden list is for screen readers -->
+  <p id="flap">
+    <span class="hidden">into markets, energy, AI, valuation, the premier league</span>
+    <span aria-hidden="true">into</span>
+    <span aria-hidden="true" id="word">markets</span>
+  </p>
 
   <p class="muted">georgia tech '29 / finance, analytics &amp; econ</p>
 
@@ -43,13 +46,16 @@
     <a href="https://github.com/akshat-anand-develops">github</a>
   </p>
 
-  <!-- site.js fills in the time -->
+  <!-- home.js fills in the time and whether the nyse is open -->
   <p class="muted" id="clock">atlanta</p>
 
   <footer>
     <span class="tip">tip: press h / e / p / s, t, or ⌘K ·</span>
     <button id="terminal" type="button">terminal</button>
   </footer>
+
+  <!-- the faint dots behind the page -->
+  <canvas id="dots" aria-hidden="true"></canvas>
 
   <!-- rolls across the bottom of the screen when you click my name -->
   <svg id="ball" viewBox="0 0 40 40" aria-hidden="true">
