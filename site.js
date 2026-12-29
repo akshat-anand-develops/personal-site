@@ -34,7 +34,26 @@ document.addEventListener('keydown', (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey) return;
   if (document.querySelector('dialog[open]')) return;
   if (shortcuts[key]) location.href = shortcuts[key];
+  if (key === 't') toggleTerminal();
 });
+
+
+// ---- terminal mode (the look is at the bottom of style.css) ----
+
+const terminalLink = document.getElementById('terminal');
+
+function toggleTerminal() {
+  const on = document.documentElement.classList.toggle('terminal');
+  terminalLink.setAttribute('aria-pressed', on);
+  try {
+    localStorage.setItem('terminal', on ? 'on' : 'off');
+  } catch {
+    // storage is blocked, so it just won't carry over to the next page
+  }
+}
+
+terminalLink.setAttribute('aria-pressed', document.documentElement.classList.contains('terminal'));
+terminalLink.addEventListener('click', toggleTerminal);
 
 
 // ---- cmd+k menu ----
@@ -173,6 +192,47 @@ if (ball) {
   });
   ball.addEventListener('animationend', () => {
     ball.classList.remove('rolling');
+  });
+}
+
+
+// ---- experience page ----
+
+// margin notes: hover with a mouse, tap on a phone
+const marks = [...document.querySelectorAll('.mark')];
+const noteFor = (mark) => document.getElementById(mark.getAttribute('aria-controls'));
+
+function showNote(shown) {
+  marks.forEach((mark) => {
+    noteFor(mark).classList.toggle('open', mark === shown);
+    mark.setAttribute('aria-expanded', mark === shown);
+  });
+}
+
+marks.forEach((mark) => {
+  // no text yet, so no number either
+  mark.hidden = !noteFor(mark).textContent.trim();
+
+  mark.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') showNote(mark);
+  });
+  mark.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') showNote(null);
+  });
+  mark.addEventListener('click', (event) => {
+    const tappedOpen = event.pointerType === 'touch' && noteFor(mark).classList.contains('open');
+    showNote(tappedOpen ? null : mark);
+  });
+  mark.addEventListener('blur', () => showNote(null));
+});
+
+if (marks.length) {
+  // tap anywhere else, or press escape, to close
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.mark, .note')) showNote(null);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') showNote(null);
   });
 }
 

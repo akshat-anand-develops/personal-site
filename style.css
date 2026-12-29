@@ -5,6 +5,8 @@
   --muted: #8f98a2;
   --link: #8fbdf0;
   --gold: #b3a369; /* georgia tech gold */
+  --line: #46505b;
+  --pick: #28303a;
 }
 
 body {
@@ -169,52 +171,62 @@ li {
   font-size: 15px;
 }
 
-/* data center map */
-#map {
+/* experience: the little numbers and their notes */
+.jobs li {
   position: relative;
-  margin-top: 16px;
 }
 
-#map svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.mark {
+  margin: -10px 0;
+  padding: 10px 6px 10px 2px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
 }
 
-#map svg:focus {
-  outline: none;
-}
-
-#map svg:focus-visible {
-  outline: 1px solid #46505b;
-}
-
-#map circle {
-  fill: var(--gold);
-  fill-opacity: 0.45;
-  stroke: var(--gold);
-}
-
-#map circle.unknown {
-  fill: none;
-}
-
-#map circle.on {
-  fill: var(--gold);
-  fill-opacity: 1;
-}
-
-#label {
+.note {
+  display: none;
   position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
   box-sizing: border-box;
   width: max-content;
   max-width: 100%;
-  padding: 2px 8px;
-  border: 1px solid #46505b;
+  margin-top: 4px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--bg);
-  color: var(--text);
-  pointer-events: none;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.note.open {
+  display: block;
+}
+
+/* phones: the note pushes the next entry down instead of covering it */
+@media (hover: none) {
+  .note {
+    position: static;
+    margin-top: 8px;
+  }
+}
+
+/* wide screens: the note goes in the right margin */
+@media (min-width: 1160px) {
+  .note {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 24px);
+    width: 210px;
+    max-width: none;
+    margin-top: 0;
+  }
 }
 
 /* shelf: my one-line take, hidden until there is one */
@@ -237,7 +249,7 @@ li {
 .thumb img {
   display: block;
   object-fit: cover;
-  border: 1px solid #46505b;
+  border: 1px solid var(--line);
   border-radius: 5px;
 }
 
@@ -291,7 +303,7 @@ li {
   width: min(360px, calc(100% - 40px));
   margin: 18vh auto auto;
   padding: 8px;
-  border: 1px solid #46505b;
+  border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--bg);
   color: var(--text);
@@ -306,7 +318,7 @@ li {
   width: 100%;
   padding: 6px 8px;
   border: 0;
-  border-bottom: 1px solid #46505b;
+  border-bottom: 1px solid var(--line);
   outline: 0;
   background: none;
   color: inherit;
@@ -325,7 +337,7 @@ li {
 }
 
 #menu li[aria-selected="true"] {
-  background: #28303a;
+  background: var(--pick);
 }
 
 footer {
@@ -352,7 +364,116 @@ footer {
 
 /* no keyboard, no tip */
 @media (hover: none) and (pointer: coarse) {
-  footer {
-    visibility: hidden;
+  .tip {
+    display: none;
   }
+}
+
+#terminal {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+#terminal:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+
+/* ---- terminal mode: press t ---- */
+
+.terminal {
+  --bg: #000000;
+  --text: #ff9f1c;
+  --muted: #b87a24;
+  --link: #ff9f1c;
+  --gold: #ffffff;
+  --line: #4a4a4a;
+  --pick: #3a2500;
+}
+
+.terminal body {
+  font: 14px/1.6 ui-monospace, Menlo, Consolas, "Courier New", monospace;
+}
+
+.terminal h1,
+.terminal h2,
+.terminal strong {
+  color: #ffffff;
+}
+
+.terminal h1:not(.name) {
+  font-size: 17px;
+}
+
+.terminal h2 {
+  font-size: 14px;
+}
+
+.terminal footer,
+.terminal .note,
+.terminal .projects .muted,
+.terminal #viewer p {
+  font-size: 13px;
+}
+
+/* divider lines */
+.terminal nav {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.terminal h2 {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.terminal .jobs li,
+.terminal .projects li {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.terminal .jobs li {
+  margin-bottom: 14px;
+}
+
+.terminal .projects li {
+  margin-bottom: 24px;
+}
+
+.terminal footer {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* square corners */
+.terminal .thumb img,
+.terminal .note,
+.terminal #viewer img,
+.terminal #menu,
+.terminal #menu li {
+  border-radius: 0;
+}
+
+/* no underlines, a ">" on hover instead. it sits in the space before the link */
+.terminal a,
+.terminal nav a[aria-current],
+.terminal nav a:hover,
+.terminal #terminal {
+  position: relative;
+  text-decoration: none;
+}
+
+.terminal a:not(.thumb):hover::before,
+.terminal #terminal:hover::before {
+  content: ">";
+  position: absolute;
+  left: -1ch;
 }

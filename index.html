@@ -8,6 +8,12 @@
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+  <script>
+    // here and not in site.js so the page never flashes the wrong colors
+    try {
+      if (localStorage.getItem('terminal') === 'on') document.documentElement.classList.add('terminal');
+    } catch {}
+  </script>
 </head>
 <body>
   <nav>
@@ -19,9 +25,9 @@
 
   <h1 class="name"><button id="name" type="button"><span>Akshat</span> <span>Anand</span></button></h1>
 
-  <p>
-    georgia tech '29. I value companies, pitch stocks, and help businesses grow.
-    <span class="together">next stop: houlihan lokey.</span>
+  <p class="muted">
+    georgia tech '29 / finance &amp; strategy /
+    <span class="together">summer analyst, houlihan lokey</span>
   </p>
 
   <p class="links">
@@ -33,7 +39,10 @@
   <!-- site.js fills in the time -->
   <p class="muted" id="clock">atlanta</p>
 
-  <footer>tip: press h / e / p / s or ⌘K</footer>
+  <footer>
+    <span class="tip">tip: press h / e / p / s, t, or ⌘K ·</span>
+    <button id="terminal" type="button">terminal</button>
+  </footer>
 
   <!-- rolls across the bottom of the screen when you click my name -->
   <svg id="ball" viewBox="0 0 40 40" aria-hidden="true">

@@ -8,6 +8,12 @@
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+  <script>
+    // here and not in site.js so the page never flashes the wrong colors
+    try {
+      if (localStorage.getItem('terminal') === 'on') document.documentElement.classList.add('terminal');
+    } catch {}
+  </script>
 </head>
 <body>
   <nav>
@@ -19,6 +25,9 @@
 
   <h1>experience</h1>
 
+  <!-- margin notes: type the text between <span class="note" ...> and </span>.
+       a note's little number stays hidden until it has text -->
+
   <h2>work</h2>
   <ul class="jobs">
     <li>
@@ -26,7 +35,10 @@
         <span><strong>Houlihan Lokey</strong>, incoming summer analyst</span>
         <span class="muted">summer 2027</span>
       </div>
-      valuing companies for the world's #1 M&amp;A advisor by deal count
+      valuing companies for the world's #1 M&amp;A advisor by deal
+      <span class="together">count<button class="mark" type="button" aria-label="note 1" aria-controls="note-1" hidden>¹</button></span>
+      <!-- note 1: how I got the offer -->
+      <span class="note" id="note-1"></span>
     </li>
     <li>
       <div class="top">
@@ -34,7 +46,9 @@
         <span class="muted">fall 2026</span>
       </div>
       led 5 consultants to find a $1M bakery $13–17K in potential new
-      revenue a year
+      revenue a <span class="together">year<button class="mark" type="button" aria-label="note 3" aria-controls="note-3" hidden>³</button></span>
+      <!-- note 3: a fun moment from working with the bakery -->
+      <span class="note" id="note-3"></span>
     </li>
     <li>
       <div class="top">
@@ -58,8 +72,10 @@
         <span><strong>GT Investments Committee</strong>, senior energy analyst</span>
         <span class="muted">2025 to now</span>
       </div>
-      my AI gas demand model moved our $3.0M fund into Energy Transfer,
-      <span class="together">+9% projected returns</span>
+      my AI gas demand model moved our $3.0M <span class="together">fund into Energy Transfer,</span>
+      <span class="together">+9% projected returns<button class="mark" type="button" aria-label="note 2" aria-controls="note-2" hidden>²</button></span>
+      <!-- note 2: what I learned pitching Energy Transfer -->
+      <span class="note" id="note-2"></span>
     </li>
     <li>
       <div class="top">
@@ -83,6 +99,9 @@
     </li>
   </ul>
 
-  <footer>tip: press h / e / p / s or ⌘K</footer>
+  <footer>
+    <span class="tip">tip: press h / e / p / s, t, or ⌘K ·</span>
+    <button id="terminal" type="button">terminal</button>
+  </footer>
 </body>
 </html>

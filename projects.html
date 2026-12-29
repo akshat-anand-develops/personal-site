@@ -8,7 +8,12 @@
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
-  <script src="map.js" defer></script>
+  <script>
+    // here and not in site.js so the page never flashes the wrong colors
+    try {
+      if (localStorage.getItem('terminal') === 'on') document.documentElement.classList.add('terminal');
+    } catch {}
+  </script>
 </head>
 <body>
   <nav>
@@ -33,15 +38,7 @@
         <a href="https://github.com/akshat-anand-develops/ai-gas-demand-pitch">code</a>,
         <a href="https://github.com/akshat-anand-develops/ai-gas-demand-pitch/blob/HEAD/deck/ET_AI_Gas_Pitch.pdf">deck</a>
       </p>
-
-      <!-- map.js adds the dots from data/datacenters.csv -->
-      <div id="map">
-        <svg viewBox="0 0 640 406" tabindex="0" role="img" aria-label="Map of 61 U.S. data center projects, sized by megawatts. Use the left and right arrow keys to go through them.">
-          <image href="img/us-map.svg" width="640" height="406"/>
-        </svg>
-        <div id="label" class="muted" role="status" hidden></div>
-      </div>
-      <p class="muted" id="map-note">61 projects, bigger dot = more megawatts, hollow = not disclosed.</p>
+      <a class="thumb" href="img/gas-by-state.png" data-caption="Gas burned for power in data center states."><img src="img/gas-by-state.png" width="84" height="56" alt="Line chart of gas burned for power in six data center states, 2015 to 2025"></a>
     </li>
     <li>
       <p><strong>Bakery growth strategy</strong>: helping a $1M Philadelphia bakery grow.</p>
@@ -66,7 +63,10 @@
     </li>
   </ul>
 
-  <footer>tip: press h / e / p / s or ⌘K</footer>
+  <footer>
+    <span class="tip">tip: press h / e / p / s, t, or ⌘K ·</span>
+    <button id="terminal" type="button">terminal</button>
+  </footer>
 
   <!-- the full-size image opens in here -->
   <dialog id="viewer" aria-label="full-size image">
