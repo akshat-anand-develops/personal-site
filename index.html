@@ -6,6 +6,9 @@
   <title>Akshat Anand</title>
   <meta name="description" content="Akshat Anand, finance student at Georgia Tech.">
   <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,700&amp;family=JetBrains+Mono&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
   <script>
@@ -17,18 +20,22 @@
 </head>
 <body>
   <nav>
-    <a href="index.html" aria-current="page">home</a> /
-    <a href="experience.html">experience</a> /
-    <a href="projects.html">projects</a> /
+    <a href="index.html" aria-current="page">home</a> <span class="slash">/</span>
+    <a href="experience.html">experience</a> <span class="slash">/</span>
+    <a href="projects.html">projects</a> <span class="slash">/</span>
     <a href="shelf.html">shelf</a>
   </nav>
 
   <h1 class="name"><button id="name" type="button"><span>Akshat</span> <span>Anand</span></button></h1>
 
-  <p class="muted">
-    georgia tech '29 / finance &amp; strategy /
-    <span class="together">summer analyst, houlihan lokey</span>
-  </p>
+  <!-- not real data, just a line going up -->
+  <svg id="chart" viewBox="0 0 640 48" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 41 L10 41 L20 40 L30 40 L40 40 L50 42 L60 42 L70 38 L80 36 L90 33 L100 32 L110 31 L120 31 L130 36 L140 33 L150 31 L160 30 L170 34 L180 38 L190 40 L200 39 L210 37 L220 35 L230 33 L240 33 L250 31 L260 29 L270 30 L280 24 L290 22 L300 19 L310 21 L320 23 L330 23 L340 23 L350 21 L360 19 L370 20 L380 22 L390 23 L400 18 L410 20 L420 18 L430 17 L440 20 L450 19 L460 14 L470 19 L480 19 L490 18 L500 19 L510 16 L520 15 L530 17 L540 13 L550 10 L560 7 L570 2 L580 2 L590 2 L600 5 L610 2 L620 4 L630 4 L640 7"/>
+  </svg>
+
+  <p class="muted">georgia tech '29 / finance, analytics &amp; econ</p>
+
+  <p>I'm into markets, energy, and AI, and always down to talk about any of them.</p>
 
   <p class="links">
     <a id="email" href="mailto:akshat.anandforbusiness@gmail.com">email</a>

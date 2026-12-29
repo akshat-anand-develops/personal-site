@@ -161,9 +161,15 @@ if (email) {
   email.addEventListener('click', async (event) => {
     event.preventDefault();
     if (!(await copyEmail())) return;
-    email.style.width = `${email.offsetWidth}px`; // so the other links don't move
+    if (email.textContent === 'copied') return;
+    const before = email.offsetWidth;
     email.textContent = 'copied';
-    setTimeout(() => { email.textContent = 'email'; }, 1500);
+    // take the extra width out of the gap, so the other links don't move
+    email.style.marginRight = `${16 - (email.offsetWidth - before)}px`;
+    setTimeout(() => {
+      email.textContent = 'email';
+      email.style.marginRight = '';
+    }, 1500);
   });
 }
 

@@ -7,6 +7,7 @@
   --gold: #b3a369; /* georgia tech gold */
   --line: #46505b;
   --pick: #28303a;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 body {
@@ -15,18 +16,42 @@ body {
   padding: 56px 20px 40px;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 16px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-a {
+/* film grain, barely there. it sits behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.035;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2 0 0 0 -0.5'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+::selection {
+  background: #b3a369;
+  color: #14181d;
+}
+
+/* underlines are drawn as two thin backgrounds: the plain one that's always
+   there, and a gold one that grows over it from left to right on hover */
+a,
+#terminal {
+  --under: 1px;
+  --y: 100%;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 0 var(--y) / 0 2px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 var(--y) / 100% var(--under) no-repeat;
   color: var(--link);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
-a:hover {
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
+a:hover,
+#terminal:hover,
+nav a[aria-current] {
+  background-size: 100% 2px, 100% var(--under);
 }
 
 nav {
@@ -34,21 +59,26 @@ nav {
 }
 
 nav a {
+  --under: 0;
+  --y: calc(100% - 7px);
   display: inline-block;
   padding: 6px 0;
-  text-decoration: none;
-}
-
-nav a:hover,
-nav a[aria-current] {
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
 }
 
 /* the page you're on */
 nav a[aria-current] {
   color: var(--gold);
+}
+
+/* small print: dates, tech lines, slashes, the time, the footer */
+.slash,
+.top .muted,
+.projects .muted,
+#clock,
+footer {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
 }
 
 h1 {
@@ -85,6 +115,7 @@ li {
 }
 
 .links a {
+  --y: calc(100% - 5px);
   display: inline-block;
   margin-right: 16px;
   padding: 4px 0;
@@ -95,7 +126,7 @@ li {
   margin: 0 0 24px;
   font-size: 72px;
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.055em;
 }
 
 #name {
@@ -114,6 +145,20 @@ li {
     font-style: italic;
     text-transform: lowercase;
   }
+}
+
+#chart {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin-bottom: 20px;
+  fill: none;
+  stroke: var(--text);
+  opacity: 0.4;
+}
+
+#chart path {
+  vector-effect: non-scaling-stroke;
 }
 
 #email {
@@ -154,6 +199,7 @@ li {
 
 .top {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap; /* if the date doesn't fit, it drops to its own line */
   justify-content: space-between;
   gap: 0 20px;
@@ -165,10 +211,6 @@ li {
 
 .projects p {
   margin-bottom: 4px;
-}
-
-.projects .muted {
-  font-size: 15px;
 }
 
 /* experience: the little numbers and their notes */
@@ -241,6 +283,7 @@ li {
 
 .thumb {
   display: block;
+  background: none;
   width: fit-content;
   margin-top: 10px;
   cursor: zoom-in;
@@ -342,8 +385,6 @@ li {
 
 footer {
   margin-top: 72px;
-  color: var(--muted);
-  font-size: 15px;
 }
 
 /* phones: date goes under the name */
@@ -370,19 +411,86 @@ footer {
 }
 
 #terminal {
+  --under: 0;
+  --y: calc(100% - 6px);
   padding: 6px 0;
   border: 0;
-  background: none;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 
-#terminal:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+
+/* ---- motion: none of this runs if you've asked for less of it ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  #terminal {
+    transition: background-size 0.25s ease-out;
+  }
+
+  /* each section fades in and rises, 60ms after the one before it */
+  h1,
+  h2,
+  body > p,
+  body > ul:not(.projects),
+  .projects li,
+  footer {
+    animation: rise 0.3s ease-out backwards;
+  }
+
+  body > :nth-child(3) { animation-delay: 0.06s; }
+  body > :nth-child(4) { animation-delay: 0.12s; }
+  body > :nth-child(5) { animation-delay: 0.18s; }
+  body > :nth-child(6) { animation-delay: 0.24s; }
+  body > :nth-child(7) { animation-delay: 0.3s; }
+  body > :nth-child(8) { animation-delay: 0.36s; }
+
+  .projects li:nth-child(1) { animation-delay: 0.06s; }
+  .projects li:nth-child(2) { animation-delay: 0.12s; }
+  .projects li:nth-child(3) { animation-delay: 0.18s; }
+  .projects ~ footer { animation-delay: 0.24s; }
+
+  #chart {
+    animation: draw 1.4s 0.15s ease-out backwards;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@keyframes draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* experience rows: a gold line and a small nudge to the right */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .jobs li {
+    transition: transform 0.2s ease-out;
+  }
+
+  .jobs li::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: -12px;
+    width: 2px;
+    background: #b3a369;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+  }
+
+  .jobs li:hover {
+    z-index: 1; /* so a margin note isn't covered by the next row */
+    transform: translateX(4px);
+  }
+
+  .jobs li:hover::before {
+    opacity: 1;
+  }
 }
 
 
@@ -396,10 +504,11 @@ footer {
   --gold: #ffffff;
   --line: #4a4a4a;
   --pick: #3a2500;
+  --mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
 }
 
 .terminal body {
-  font: 14px/1.6 ui-monospace, Menlo, Consolas, "Courier New", monospace;
+  font: 14px/1.6 var(--mono);
 }
 
 .terminal h1,
@@ -421,6 +530,24 @@ footer {
 .terminal .projects .muted,
 .terminal #viewer p {
   font-size: 13px;
+}
+
+.terminal .slash {
+  color: inherit;
+  font-size: inherit;
+}
+
+.terminal .top .muted,
+.terminal #clock {
+  font-size: inherit;
+}
+
+.terminal .name {
+  letter-spacing: -0.045em;
+}
+
+.terminal body::before {
+  display: none;
 }
 
 /* divider lines */
@@ -464,11 +591,13 @@ footer {
 
 /* no underlines, a ">" on hover instead. it sits in the space before the link */
 .terminal a,
-.terminal nav a[aria-current],
-.terminal nav a:hover,
 .terminal #terminal {
   position: relative;
-  text-decoration: none;
+  background: none;
+}
+
+.terminal nav a[aria-current] {
+  background: none;
 }
 
 .terminal a:not(.thumb):hover::before,
