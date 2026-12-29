@@ -8,6 +8,7 @@
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+  <script src="map.js" defer></script>
 </head>
 <body>
   <nav>
@@ -21,21 +22,51 @@
 
   <ul class="projects">
     <li>
-      <strong>AI gas demand pitch</strong>: which energy company wins from AI's
-      power demand?
-      <a href="https://github.com/akshat-anand-develops/ai-gas-demand-pitch">code</a>,
-      <a href="https://github.com/akshat-anand-develops/ai-gas-demand-pitch/blob/HEAD/deck/ET_AI_Gas_Pitch.pdf">deck</a>
-      <a class="thumb" href="img/gas-by-state.png" data-caption="Gas burned for power in data center states."><img src="img/gas-by-state.png" width="84" height="56" alt="Line chart of gas burned for power in six data center states, 2015 to 2025"></a>
+      <p><strong>AI gas demand pitch</strong>: which energy company wins from AI's power demand?</p>
+      <p>
+        Built an investment thesis on AI's power demand: tracked 61 U.S. data
+        center projects, modeled the natural gas they'll need by 2030, and valued
+        3 pipeline companies. The pick was Energy Transfer.
+      </p>
+      <p class="muted">
+        python · EIA data · valuation |
+        <a href="https://github.com/akshat-anand-develops/ai-gas-demand-pitch">code</a>,
+        <a href="https://github.com/akshat-anand-develops/ai-gas-demand-pitch/blob/HEAD/deck/ET_AI_Gas_Pitch.pdf">deck</a>
+      </p>
+
+      <!-- map.js adds the dots from data/datacenters.csv -->
+      <div id="map">
+        <svg viewBox="0 0 640 406" tabindex="0" role="img" aria-label="Map of 61 U.S. data center projects, sized by megawatts. Use the left and right arrow keys to go through them.">
+          <image href="img/us-map.svg" width="640" height="406"/>
+        </svg>
+        <div id="label" class="muted" role="status" hidden></div>
+      </div>
+      <p class="muted" id="map-note">61 projects, bigger dot = more megawatts, hollow = not disclosed.</p>
     </li>
     <li>
-      <strong>EPL Moneyball</strong>: my own xG model to find undervalued
-      Premier League players.
-      <a href="https://github.com/akshat-anand-develops/epl-moneyball">code</a>
+      <p><strong>Bakery growth strategy</strong>: helping a $1M Philadelphia bakery grow.</p>
+      <p>
+        Led 5 consultants on pricing for a new class program, sales targeting
+        from past orders, and a platform switch cutting app fees from up to 30%
+        to about 3%.
+      </p>
+      <p class="muted">excel · pricing · break-even analysis</p>
+    </li>
+    <li>
+      <p><strong>EPL Moneyball</strong>: my own xG model to find undervalued Premier League players.</p>
+      <p>
+        Treated soccer players like stocks: built an xG model to measure output,
+        then compared it to market value to find who's underpriced.
+      </p>
+      <p class="muted">
+        python · scikit-learn · mplsoccer |
+        <a href="https://github.com/akshat-anand-develops/epl-moneyball">code</a>
+      </p>
       <a class="thumb" href="img/shot-map.png" data-caption="Rayan Cherki's non-penalty shots, 2025/26. Bigger dot, higher xG."><img src="img/shot-map.png" width="84" height="56" alt="Shot map for Rayan Cherki, Premier League 2025/26"></a>
     </li>
   </ul>
 
-  <footer>tip: press h / e / p / s</footer>
+  <footer>tip: press h / e / p / s or ⌘K</footer>
 
   <!-- the full-size image opens in here -->
   <dialog id="viewer" aria-label="full-size image">

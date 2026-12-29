@@ -17,26 +17,23 @@
     <a href="shelf.html">shelf</a>
   </nav>
 
-  <h1><button id="name" type="button">Akshat Anand</button></h1>
+  <h1 class="name"><button id="name" type="button"><span>Akshat</span> <span>Anand</span></button></h1>
 
   <p>
-    I'm Akshat, a finance student at Georgia Tech (class of 2029). This summer
-    I'll be at Houlihan Lokey in valuation. I'm into energy, strategy, AI, and
-    soccer.
-  </p>
-
-  <p class="muted">
-    now: building an xG model for the Premier League, reading a few
-    <a href="shelf.html">substacks</a>.
+    georgia tech '29. I value companies, pitch stocks, and help businesses grow.
+    <span class="together">next stop: houlihan lokey.</span>
   </p>
 
   <p class="links">
-    <a href="mailto:akshat.anandforbusiness@gmail.com">email</a>
+    <a id="email" href="mailto:akshat.anandforbusiness@gmail.com">email</a>
     <a href="https://linkedin.com/in/akshat-anand-ATL">linkedin</a>
     <a href="https://github.com/akshat-anand-develops">github</a>
   </p>
 
-  <footer>tip: press h / e / p / s</footer>
+  <!-- site.js fills in the time -->
+  <p class="muted" id="clock">atlanta</p>
+
+  <footer>tip: press h / e / p / s or ⌘K</footer>
 
   <!-- rolls across the bottom of the screen when you click my name -->
   <svg id="ball" viewBox="0 0 40 40" aria-hidden="true">

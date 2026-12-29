@@ -1,21 +1,168 @@
-// h / e / p / s jump between pages
-const pages = {
+const EMAIL = 'akshat.anandforbusiness@gmail.com';
+
+const go = (url) => () => { location.href = url; };
+
+// everything in the cmd+k menu
+const commands = [
+  ['home', go('index.html')],
+  ['experience', go('experience.html')],
+  ['projects', go('projects.html')],
+  ['shelf', go('shelf.html')],
+  ['copy email', copyEmail],
+  ['linkedin', go('https://linkedin.com/in/akshat-anand-ATL')],
+  ['github', go('https://github.com/akshat-anand-develops')],
+];
+
+const shortcuts = {
   h: 'index.html',
   e: 'experience.html',
   p: 'projects.html',
   s: 'shelf.html',
 };
 
-const viewer = document.getElementById('viewer');
-
 document.addEventListener('keydown', (event) => {
-  // leave browser shortcuts like ctrl+p alone
-  if (event.ctrlKey || event.metaKey || event.altKey) return;
-  if (viewer && viewer.open) return;
+  const key = event.key.toLowerCase();
 
-  const page = pages[event.key.toLowerCase()];
-  if (page) location.href = page;
+  // cmd+k on a mac, ctrl+k on windows
+  if ((event.metaKey || event.ctrlKey) && key === 'k') {
+    event.preventDefault();
+    toggleMenu();
+    return;
+  }
+
+  // leave browser shortcuts like ctrl+p alone, and typing in the menu
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (document.querySelector('dialog[open]')) return;
+  if (shortcuts[key]) location.href = shortcuts[key];
 });
+
+
+// ---- cmd+k menu ----
+
+const menu = document.createElement('dialog');
+menu.id = 'menu';
+menu.setAttribute('aria-label', 'command menu');
+menu.innerHTML = `
+  <input type="text" placeholder="go to..." autocomplete="off" spellcheck="false"
+    role="combobox" aria-label="search" aria-expanded="true" aria-controls="menu-list">
+  <ul id="menu-list" role="listbox"></ul>`;
+document.body.append(menu);
+
+const search = menu.querySelector('input');
+const list = menu.querySelector('ul');
+let matches = [];
+let selected = 0;
+
+function toggleMenu() {
+  if (menu.open) {
+    menu.close();
+    return;
+  }
+  if (document.querySelector('dialog[open]')) return;
+  search.value = '';
+  filterMenu();
+  menu.showModal();
+  search.focus();
+}
+
+function filterMenu() {
+  const text = search.value.trim().toLowerCase();
+  matches = commands.filter(([name]) => name.includes(text));
+  selected = 0;
+  drawMenu();
+}
+
+function drawMenu() {
+  list.replaceChildren(...matches.map(([name], i) => {
+    const item = document.createElement('li');
+    item.id = `menu-${i}`;
+    item.textContent = name;
+    item.setAttribute('role', 'option');
+    item.setAttribute('aria-selected', i === selected);
+    item.addEventListener('click', () => choose(i));
+    return item;
+  }));
+  search.setAttribute('aria-activedescendant', matches.length ? `menu-${selected}` : '');
+}
+
+async function choose(i) {
+  if (!matches[i]) return;
+  const [name, run] = matches[i];
+  if (name === 'copy email') {
+    if (await run()) list.children[i].textContent = 'copied';
+    setTimeout(() => menu.close(), 700);
+  } else {
+    menu.close();
+    run();
+  }
+}
+
+search.addEventListener('input', filterMenu);
+
+search.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    choose(selected);
+  }
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    if (!matches.length) return;
+    const step = event.key === 'ArrowDown' ? 1 : -1;
+    selected = (selected + step + matches.length) % matches.length;
+    drawMenu();
+  }
+});
+
+// a click outside the box lands on the dialog itself
+menu.addEventListener('click', (event) => {
+  if (event.target !== menu) return;
+  const box = menu.getBoundingClientRect();
+  const inside = event.clientX >= box.left && event.clientX <= box.right
+    && event.clientY >= box.top && event.clientY <= box.bottom;
+  if (!inside) menu.close();
+});
+
+
+// ---- home page ----
+
+// returns true if it worked. if the browser blocks copying, open a mail app
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(EMAIL);
+    return true;
+  } catch {
+    location.href = `mailto:${EMAIL}`;
+    return false;
+  }
+}
+
+const email = document.getElementById('email');
+
+if (email) {
+  email.addEventListener('click', async (event) => {
+    event.preventDefault();
+    if (!(await copyEmail())) return;
+    email.style.width = `${email.offsetWidth}px`; // so the other links don't move
+    email.textContent = 'copied';
+    setTimeout(() => { email.textContent = 'email'; }, 1500);
+  });
+}
+
+const clock = document.getElementById('clock');
+
+if (clock) {
+  const tick = () => {
+    const time = new Date().toLocaleTimeString('en-US', {
+      timeZone: 'America/New_York',
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+    clock.textContent = `atlanta, ${time.toLowerCase()}`;
+    // wait until the next minute starts
+    setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+  };
+  tick();
+}
 
 // click my name: the ball rolls across once (the animation is in style.css)
 const ball = document.getElementById('ball');
@@ -29,7 +176,12 @@ if (ball) {
   });
 }
 
+
+// ---- projects page ----
+
 // click a thumbnail: open the full image. click anywhere or press escape to close
+const viewer = document.getElementById('viewer');
+
 if (viewer) {
   document.querySelectorAll('.thumb').forEach((thumb) => {
     thumb.addEventListener('click', (event) => {
