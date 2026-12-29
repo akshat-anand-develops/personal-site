@@ -28,63 +28,97 @@
 
   <h1>shelf</h1>
 
-  <!-- to add a take, type it between <span class="take"> and </span> -->
+  <!-- to add a take, type it between <span class="take"> and </span>.
+       it shows up in the note above the book or record -->
 
-  <h2 class="muted">reading</h2>
+  <div class="furniture">
+    <section class="piece">
+      <div class="scroller">
+        <!-- colors: green, burgundy, navy, charcoal. heights: 200 to 230px.
+             class="leaning" goes on the last book -->
+        <ul class="books" aria-labelledby="reading">
+          <li>
+            <a class="spine green" style="--h: 214px" href="https://substack.com/@davidmrubenstein">
+              <span class="title">At Bat <small>David Rubenstein</small></span>
+            </a>
+            <div class="about" aria-hidden="true">
+              At Bat<br>
+              David Rubenstein<br>
+              <a href="https://substack.com/@davidmrubenstein" tabindex="-1">substack.com/@davidmrubenstein</a>
+              <span class="take"></span>
+            </div>
+          </li>
+          <li>
+            <a class="spine burgundy" style="--h: 230px" href="https://substack.com/@businesscaseweekly">
+              <span class="title">Business Case Weekly <small>newsletter</small></span>
+            </a>
+            <div class="about" aria-hidden="true">
+              Business Case Weekly<br>
+              newsletter<br>
+              <a href="https://substack.com/@businesscaseweekly" tabindex="-1">substack.com/@businesscaseweekly</a>
+              <span class="take"></span>
+            </div>
+          </li>
+          <li class="leaning">
+            <a class="spine navy" style="--h: 203px" href="https://sungjoo.substack.com/">
+              <span class="title">Sungjoo <small>substack</small></span>
+            </a>
+            <div class="about" aria-hidden="true">
+              Sungjoo<br>
+              substack<br>
+              <a href="https://sungjoo.substack.com/" tabindex="-1">sungjoo.substack.com</a>
+              <span class="take"></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <p class="muted label" id="reading">reading</p>
+    </section>
 
-  <!-- each spine: a color (green, navy, burgundy, charcoal, tan),
-       a width (44 to 56px), and a height (180 to 240px) -->
-  <ul class="spines">
-    <li>
-      <a class="spine green" style="--w: 52px; --h: 206px" href="https://substack.com/@davidmrubenstein">
-        <span class="title">At Bat <small>David Rubenstein</small></span>
-        <span class="about" aria-hidden="true">
-          At Bat<br>
-          David Rubenstein<br>
-          substack.com/@davidmrubenstein
-          <span class="take"></span>
-        </span>
-      </a>
-    </li>
-    <li>
-      <a class="spine burgundy" style="--w: 56px; --h: 238px" href="https://substack.com/@businesscaseweekly">
-        <span class="title">Business Case Weekly <small>newsletter</small></span>
-        <span class="about" aria-hidden="true">
-          Business Case Weekly<br>
-          newsletter<br>
-          substack.com/@businesscaseweekly
-          <span class="take"></span>
-        </span>
-      </a>
-    </li>
-    <li>
-      <a class="spine navy" style="--w: 46px; --h: 184px" href="https://sungjoo.substack.com/">
-        <span class="title">Sungjoo <small>substack</small></span>
-        <span class="about" aria-hidden="true">
-          Sungjoo<br>
-          substack<br>
-          sungjoo.substack.com
-          <span class="take"></span>
-        </span>
-      </a>
-    </li>
-  </ul>
-
-  <h2 class="muted">listening</h2>
-  <ul>
-    <li>
-      <a href="https://www.acquired.fm/">Acquired</a> — Ben Gilbert and David Rosenthal
-      <span class="take"></span>
-    </li>
-    <li>
-      <a href="https://podcasts.apple.com/us/podcast/raj-shamanis-figuring-out/id1501941375">Figuring Out</a> — Raj Shamani
-      <span class="take"></span>
-    </li>
-    <li>
-      <a href="https://podcasts.apple.com/us/podcast/espn-fc/id849326609">ESPN FC</a>
-      <span class="take"></span>
-    </li>
-  </ul>
+    <section class="piece">
+      <div class="scroller">
+        <!-- colors: teal, ochre, brick -->
+        <ul class="crate" aria-labelledby="listening">
+          <li>
+            <a class="sleeve teal" href="https://www.acquired.fm/">
+              <span class="disc"></span>
+              <span class="cover"><strong>Acquired</strong> <small>Ben Gilbert and David Rosenthal</small></span>
+            </a>
+            <div class="about" aria-hidden="true">
+              Acquired<br>
+              Ben Gilbert and David Rosenthal<br>
+              <a href="https://www.acquired.fm/" tabindex="-1">acquired.fm</a>
+              <span class="take"></span>
+            </div>
+          </li>
+          <li>
+            <a class="sleeve ochre" href="https://podcasts.apple.com/us/podcast/raj-shamanis-figuring-out/id1501941375">
+              <span class="disc"></span>
+              <span class="cover"><strong>Figuring Out</strong> <small>Raj Shamani</small></span>
+            </a>
+            <div class="about" aria-hidden="true">
+              Figuring Out<br>
+              Raj Shamani<br>
+              <a href="https://podcasts.apple.com/us/podcast/raj-shamanis-figuring-out/id1501941375" tabindex="-1">apple podcasts</a>
+              <span class="take"></span>
+            </div>
+          </li>
+          <li>
+            <a class="sleeve brick" href="https://podcasts.apple.com/us/podcast/espn-fc/id849326609">
+              <span class="disc"></span>
+              <span class="cover"><strong>ESPN FC</strong></span>
+            </a>
+            <div class="about" aria-hidden="true">
+              ESPN FC<br>
+              <a href="https://podcasts.apple.com/us/podcast/espn-fc/id849326609" tabindex="-1">apple podcasts</a>
+              <span class="take"></span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <p class="muted label" id="listening">listening</p>
+    </section>
+  </div>
 
   <footer>
     <span class="tip">tip: press h / e / p / s, t, or ⌘K ·</span>

@@ -7,7 +7,6 @@
   --gold: #b3a369; /* georgia tech gold */
   --line: #46505b;
   --pick: #28303a;
-  --tile: #20262d;
   --rail: #b3a369;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
@@ -149,52 +148,61 @@ li {
   }
 }
 
-/* split-flap line. everything is in em, so it shrinks to fit on phones */
-#flap {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  margin-bottom: 20px;
+/* markets, energy, AI */
+.word {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted var(--muted) 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.word:hover,
+.word[aria-expanded="true"] {
+  text-decoration-color: var(--gold);
+}
+
+#into {
+  margin-bottom: 0;
+}
+
+/* room for one note, so nothing has to move or get covered */
+#notes {
+  position: relative;
+  height: 72px;
+}
+
+.pop {
+  visibility: hidden;
+  position: absolute;
+  top: 6px;
+  left: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
   color: var(--muted);
   font-family: var(--mono);
-  font-size: min(21px, 4.75vw);
+  font-size: 12px;
   line-height: 1.5;
+  opacity: 0;
 }
 
-#word {
-  display: flex;
-  gap: 0.08em;
+.pop.open {
+  visibility: visible;
+  opacity: 1;
 }
 
-.tile {
-  position: relative;
-  width: 0.77em;
-  height: 1.5em;
-  border-radius: 2px;
-  background: var(--tile);
-  text-align: center;
-}
-
-/* the split across the middle */
-.tile::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: var(--bg);
-  opacity: 0.6;
-}
-
-/* read out loud by screen readers, not shown */
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+@media (max-width: 600px) {
+  #notes {
+    height: 104px;
+  }
 }
 
 /* dot grid behind the home page. clicks and text selection go right through */
@@ -205,11 +213,6 @@ li {
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-
-/* if it doesn't fit next to the time, it moves down in one piece */
-#nyse {
-  display: inline-block;
 }
 
 #email {
@@ -388,52 +391,106 @@ li {
   }
 }
 
-/* shelf: books standing on a shelf */
-.spines {
+/* shelf: a bookshelf and a record crate */
+.furniture {
+  --wood: #4b3424;
+  --wood-dark: #37261a;
+  --grain:
+    repeating-linear-gradient(0.6deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 4px, rgba(255, 214, 160, 0.06) 4px 5px, transparent 5px 9px);
+  --shadow: 0 14px 18px -8px rgba(0, 0, 0, 0.55);
   display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  margin-top: 28px;
-  padding: 0 10px;
-  border-bottom: 2px solid var(--line);
+  flex-wrap: wrap;
+  gap: 24px 28px;
 }
 
-.spines li {
+.piece:last-child {
+  flex-grow: 1;
+}
+
+.label {
+  margin: 22px 0 0;
+  font-size: 14px;
+}
+
+/* the empty wall above is where records and notes go when they pop up */
+.books,
+.crate {
+  display: flex;
+  position: relative;
+  align-items: flex-end;
+  height: 332px;
+}
+
+.books li,
+.crate li {
   position: relative;
   flex-shrink: 0;
   margin: 0;
 }
 
-/* so the note isn't behind a taller book */
-.spines li:hover,
-.spines li:focus-within {
-  z-index: 1;
+/* the plank */
+.books {
+  box-sizing: border-box;
+  min-width: 236px;
+  padding: 0 28px 14px;
+}
+
+.books::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--grain), var(--wood);
+  box-shadow: inset 0 1px rgba(255, 220, 180, 0.12), var(--shadow);
+}
+
+/* metal bookends: one before the first book, one after the last */
+.books li:first-child::before,
+.books li:last-child::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 92px;
+  border-bottom: 3px solid #363b42;
+}
+
+.books li:first-child::before {
+  right: 100%;
+  border-right: 5px solid #363b42;
+}
+
+.books li:last-child::after {
+  left: 100%;
+  border-left: 5px solid #363b42;
 }
 
 .spine {
   display: block;
   position: relative;
   box-sizing: border-box;
-  width: var(--w);
+  width: 56px;
   height: var(--h);
   border-radius: 2px 2px 0 0;
-  color: #d9dcdf;
+  box-shadow: inset 4px 0 5px -4px rgba(255, 255, 255, 0.18), inset -4px 0 6px -3px rgba(0, 0, 0, 0.45);
+  color: #dfdcd3;
 }
 
 .green { background: #2c4638; }
-.navy { background: #293b5a; }
 .burgundy { background: #582d37; }
+.navy { background: #293b5a; }
 .charcoal { background: #3b4046; }
-.tan { background: #a08c6a; color: #1b1a17; }
 
-/* the bands near the top and bottom of a cover */
+/* gold foil bands */
 .spine::before {
   content: "";
   position: absolute;
   inset: 9px 0;
-  border: solid currentColor;
-  border-width: 1px 0;
-  opacity: 0.25;
+  border: double #b3a369;
+  border-width: 4px 0;
 }
 
 /* title and author, reading bottom to top */
@@ -444,26 +501,137 @@ li {
   justify-content: space-between;
   width: 100%;
   height: 100%;
-  padding: 18px 0;
-  font-size: 13px;
+  padding: 19px 0;
+  font-size: 12px;
   font-weight: 700;
-  line-height: var(--w);
+  line-height: 56px;
   white-space: nowrap;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
 
 .title small {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 400;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
-.about {
-  display: none;
+/* leans on the bookend: the gap is how far it has tipped at the bookend's top */
+.books .leaning {
+  margin: 0 7px 0 2px;
+}
+
+.books .leaning::after {
+  margin-left: 7px;
+}
+
+.leaning .spine {
+  transform: rotate(4deg);
+  transform-origin: bottom right;
+}
+
+/* the crate: dark inside, records, then two slats across the front */
+.crate {
+  box-sizing: border-box;
+  min-width: 376px;
+  padding: 0 10px 8px;
+}
+
+.crate::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 72px;
+  background: #1b130d;
+  box-shadow: var(--shadow);
+}
+
+.crate::after {
+  content: "";
   position: absolute;
   z-index: 1;
-  bottom: calc(100% + 8px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 72px;
+  /* the two posts, the grain, the two slats */
+  background:
+    linear-gradient(var(--wood-dark), var(--wood-dark)) left / 10px 100% no-repeat,
+    linear-gradient(var(--wood-dark), var(--wood-dark)) right / 10px 100% no-repeat,
+    var(--grain) top / 100% 33px no-repeat,
+    var(--grain) bottom / 100% 33px no-repeat,
+    linear-gradient(var(--wood), var(--wood)) top / 100% 33px no-repeat,
+    linear-gradient(var(--wood), var(--wood)) bottom / 100% 33px no-repeat;
+}
+
+.crate li + li {
+  margin-left: -47px;
+}
+
+.sleeve {
+  display: block;
+  position: relative;
+  width: 150px;
+  height: 150px;
+  background: none;
+  color: #e4e0d6;
+  transform: perspective(500px) rotateX(9deg);
+  transform-origin: bottom;
+}
+
+.cover {
+  display: block;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 9px 50px 0 10px; /* the right side is behind the next record */
+  background: var(--cover);
+  box-shadow: 3px 0 8px rgba(0, 0, 0, 0.35), inset 0 1px rgba(255, 255, 255, 0.08);
+  line-height: 1.25;
+}
+
+.crate li:last-child .cover {
+  padding-right: 10px;
+}
+
+.cover strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.cover small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.teal { --cover: #2d4f4d; --center: #a58a52; }
+.ochre { --cover: #7b5c33; --center: #37536b; }
+.brick { --cover: #6d3a34; --center: #8f8a7a; }
+
+/* vinyl: a hole, a paper label, then grooves */
+.disc {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #0b0b0c 0 3px, var(--center) 3.5px 23px, transparent 23.5px),
+    repeating-radial-gradient(circle, #0d0d0e 0 1.5px, #1d1d20 1.5px 3px);
+  visibility: hidden;
+}
+
+/* the note above a book or record */
+.about {
+  visibility: hidden;
+  position: absolute;
+  z-index: 2;
+  bottom: 248px; /* clear of the tallest book, even lifted */
   left: 0;
   padding: 6px 10px;
   border: 1px solid var(--line);
@@ -474,36 +642,43 @@ li {
   font-size: 12px;
   line-height: 1.5;
   white-space: nowrap;
-  pointer-events: none;
 }
 
-@media (hover: hover) {
-  .spines li:hover .spine,
-  .spine:focus-visible {
-    transform: translateY(-10px);
-  }
-
-  /* still clickable in the gap under a lifted book */
-  .spines li:hover .spine::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 -10px;
-  }
+.crate .about {
+  bottom: calc(100% + 92px); /* clear of the vinyl */
 }
 
-@media (hover: hover) and (min-width: 601px) {
-  .spines li:hover .about,
-  .spine:focus-visible .about {
-    display: block;
-  }
+.open .about {
+  visibility: visible;
 }
 
-/* phones: one row, swipe sideways if the books don't fit */
-@media (hover: none), (max-width: 600px) {
-  .spines {
-    margin-top: 8px;
-    padding-top: 12px;
+.books .open {
+  z-index: 1; /* its note goes over a taller book next to it */
+}
+
+/* if there are more than fit, each piece scrolls sideways */
+@media (max-width: 600px) {
+  .piece {
+    width: 100%;
+  }
+
+  .scroller {
     overflow-x: auto;
+    padding-bottom: 26px; /* or the shadow gets cut off */
+  }
+
+  .label {
+    margin-top: 0;
+  }
+
+  .piece + .piece {
+    margin-top: -30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crate .about {
+    bottom: calc(100% + 8px);
   }
 }
 
@@ -692,8 +867,31 @@ footer {
     transition: background-size 0.25s ease-out;
   }
 
-  .spine {
-    transition: transform 0.2s ease-out;
+  .pop {
+    transition: opacity 0.12s, visibility 0.12s;
+  }
+
+  .spine,
+  .sleeve,
+  .disc {
+    transition: transform 0.25s ease-out, visibility 0.25s;
+  }
+
+  .open .spine {
+    transform: translateY(-12px);
+  }
+
+  .open.leaning .spine {
+    transform: rotate(4deg) translateY(-12px);
+  }
+
+  .open .sleeve {
+    transform: perspective(500px) translateY(-18px) rotateX(-6deg);
+  }
+
+  .open .disc {
+    visibility: visible;
+    transform: translateY(-50%);
   }
 
   /* each section fades in and rises, 60ms after the one before it */
@@ -701,6 +899,7 @@ footer {
   h2,
   body > p,
   body > ul:not(.projects),
+  .furniture,
   .projects li,
   footer {
     animation: rise 0.3s ease-out backwards;
@@ -779,7 +978,6 @@ footer {
   --gold: #ffffff;
   --line: #4a4a4a;
   --pick: #3a2500;
-  --tile: #1c1c1c;
   --rail: #ff9f1c;
   --mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
 }
@@ -823,10 +1021,6 @@ footer {
   letter-spacing: -0.045em;
 }
 
-.terminal .tile {
-  border-radius: 0;
-}
-
 .terminal #dots,
 .terminal body::before {
   display: none;
@@ -866,6 +1060,7 @@ footer {
 .terminal .thumb img,
 .terminal .note,
 .terminal .about,
+.terminal .pop,
 .terminal .spine,
 .terminal #preview img,
 .terminal #viewer img,
@@ -874,18 +1069,53 @@ footer {
   border-radius: 0;
 }
 
+/* the furniture turns into outlines */
+.terminal .furniture {
+  --wood: #000000;
+  --wood-dark: #000000;
+  --grain: linear-gradient(transparent, transparent);
+  --shadow: 0 0 transparent;
+}
+
+.terminal .books::after,
+.terminal .crate::after,
+.terminal .cover {
+  border: 1px solid var(--line);
+}
+
+.terminal .books::after,
+.terminal .crate::after {
+  box-sizing: border-box;
+}
+
+.terminal .crate::before,
+.terminal .crate::after {
+  background: #000000;
+}
+
 .terminal .spine {
   border: 1px solid var(--line);
-  border-bottom: 0;
+  background: #000000;
+  box-shadow: none;
+  color: var(--text);
+}
+
+.terminal .spine::before {
+  border-color: #7a5317;
+}
+
+.terminal .cover {
+  background: #000000;
+  box-shadow: none;
   color: var(--text);
 }
 
 .terminal .title {
-  font-size: 11px;
+  font-size: 10.5px;
 }
 
 .terminal .title small {
-  font-size: 9px;
+  font-size: 8.5px;
 }
 
 /* no underlines, a ">" on hover instead. it sits in the space before the link */
@@ -899,7 +1129,7 @@ footer {
   background: none;
 }
 
-.terminal a:not(.thumb, .spine):hover::before,
+.terminal a:not(.thumb, .spine, .sleeve):hover::before,
 .terminal #terminal:hover::before {
   content: ">";
   position: absolute;

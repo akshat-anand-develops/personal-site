@@ -3,59 +3,55 @@
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 
-// ---- split-flap line ----
+// ---- markets, energy, AI: a note under each word ----
 
-const words = ['markets', 'energy', 'AI', 'valuation', 'the premier league'];
-const board = document.getElementById('word');
-const letters = 'abcdefghijklmnopqrstuvwxyz';
+const wordButtons = [...document.querySelectorAll('.word')];
+const strip = document.getElementById('notes');
+let closing;
 
-function setTiles(text) {
-  board.replaceChildren(...[...text].map((letter) => {
-    const tile = document.createElement('span');
-    tile.className = 'tile';
-    tile.textContent = letter;
-    return tile;
-  }));
+const popFor = (button) => document.getElementById(button.getAttribute('aria-controls'));
+
+function openWord(button) {
+  clearTimeout(closing);
+  wordButtons.forEach((other) => {
+    popFor(other).classList.toggle('open', other === button);
+    other.setAttribute('aria-expanded', other === button);
+  });
+  if (!button) return;
+
+  // line it up with the word, but keep it inside the column
+  const pop = popFor(button);
+  const left = button.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+  pop.style.left = `${Math.max(0, Math.min(left, strip.clientWidth - pop.offsetWidth))}px`;
 }
 
-function flipTo(word) {
-  if (lessMotion.matches) {
-    setTiles(word);
-    return;
-  }
+// a short wait, so there's time to move from the word down to the link
+function closeSoon() {
+  clearTimeout(closing);
+  closing = setTimeout(() => openWord(null), 200);
+}
 
-  // enough tiles for the longer of the two words, blank where there's no letter
-  const from = board.textContent;
-  const length = Math.max(from.length, word.length);
-  setTiles(from.padEnd(length));
-  const tiles = [...board.children];
-
-  // every 40ms is one flip. each tile starts one flip after the tile before it,
-  // shows 5 random letters, then lands
-  let flip = 0;
-  const timer = setInterval(() => {
-    tiles.forEach((tile, i) => {
-      const step = flip - i;
-      if (step >= 0 && step < 5) {
-        tile.textContent = letters[Math.floor(Math.random() * letters.length)];
-      }
-      if (step === 5) tile.textContent = word[i] ?? ' ';
+wordButtons.forEach((button) => {
+  [button, popFor(button)].forEach((part) => {
+    part.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') openWord(button);
     });
-    flip += 1;
-    if (flip > length + 5) {
-      clearInterval(timer);
-      setTiles(word); // drops the blank tiles at the end
-    }
-  }, 40);
-}
+    part.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse') closeSoon();
+    });
+  });
+  button.addEventListener('click', (event) => {
+    const tappedOpen = event.pointerType !== 'mouse' && popFor(button).classList.contains('open');
+    openWord(tappedOpen ? null : button);
+  });
+});
 
-let wordIndex = 0;
-setTiles(words[0]);
-setInterval(() => {
-  if (document.hidden) return;
-  wordIndex = (wordIndex + 1) % words.length;
-  flipTo(words[wordIndex]);
-}, 3000);
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.word, .pop')) openWord(null);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') openWord(null);
+});
 
 
 // ---- dot grid ----
@@ -136,85 +132,19 @@ document.documentElement.addEventListener('pointerleave', () => {
 });
 
 
-// ---- local time, and is the nyse open ----
-
-// from the nyse's published calendar, which goes through 2029:
-// https://www.nyse.com/trade/hours-calendars
-// add new years here when they come out
-const HOLIDAYS = new Set([
-  '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31',
-  '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24',
-  '2028-01-17', '2028-02-21', '2028-04-14', '2028-05-29', '2028-06-19',
-  '2028-07-04', '2028-09-04', '2028-11-23', '2028-12-25',
-  '2029-01-01', '2029-01-15', '2029-02-19', '2029-03-30', '2029-05-28',
-  '2029-06-19', '2029-07-04', '2029-09-03', '2029-11-22', '2029-12-25',
-]);
-
-// these days it closes at 1:00 pm
-const HALF_DAYS = new Set([
-  '2027-11-26', '2028-07-03', '2028-11-24', '2029-07-03', '2029-11-23', '2029-12-24',
-]);
-
-const MINUTE = 60 * 1000;
-const DAY = 24 * 60 * MINUTE;
-
-// new york's clock, saved as if it were utc so it's easy to do math on
-function newYork(date) {
-  const parts = {};
-  new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/New_York',
-    hourCycle: 'h23',
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: 'numeric',
-  }).formatToParts(date).forEach(({ type, value }) => { parts[type] = Number(value); });
-  return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
-}
-
-function countdown(ms) {
-  const minutes = Math.round(ms / MINUTE);
-  const h = Math.floor(minutes / 60);
-  return h ? `${h}h ${minutes % 60}m` : `${minutes}m`;
-}
-
-function nyseNote(date) {
-  const now = newYork(date);
-  const today = now - (now % DAY);
-
-  for (let day = today; ; day += DAY) {
-    const name = new Date(day).toISOString().slice(0, 10);
-    const weekday = new Date(day).getUTCDay();
-    if (weekday === 0 || weekday === 6 || HOLIDAYS.has(name)) continue;
-
-    const opens = day + 9.5 * 60 * MINUTE;
-    const closes = day + (HALF_DAYS.has(name) ? 13 : 16) * 60 * MINUTE;
-    if (now >= closes) continue;
-    if (now >= opens) return `nyse open, closes in ${countdown(closes - now)}`;
-
-    // if the clocks change before then, the real wait is an hour off
-    const offset = (moment) => newYork(new Date(moment)) - (moment - (moment % MINUTE));
-    const change = offset(date.getTime() + (opens - now)) - offset(date.getTime());
-    return `nyse closed, opens in ${countdown(opens - now - change)}`;
-  }
-}
+// ---- local time ----
 
 const clock = document.getElementById('clock');
-const nyse = document.createElement('span');
-nyse.id = 'nyse';
 
 function tick() {
-  const now = new Date();
-  const time = now.toLocaleTimeString('en-US', {
+  const time = new Date().toLocaleTimeString('en-US', {
     timeZone: 'America/New_York',
     hour: 'numeric',
     minute: '2-digit',
   });
-  nyse.textContent = `· ${nyseNote(now)}`;
-  clock.replaceChildren(`atlanta, ${time.toLowerCase()} `, nyse);
+  clock.textContent = `atlanta, ${time.toLowerCase()}`;
   // wait until the next minute starts
-  setTimeout(tick, MINUTE - (Date.now() % MINUTE) + 50);
+  setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
 }
 
 tick();

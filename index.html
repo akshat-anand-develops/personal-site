@@ -29,16 +29,30 @@
 
   <h1 class="name"><button id="name" type="button"><span>Akshat</span> <span>Anand</span></button></h1>
 
-  <!-- home.js cycles the word. the hidden list is for screen readers -->
-  <p id="flap">
-    <span class="hidden">into markets, energy, AI, valuation, the premier league</span>
-    <span aria-hidden="true">into</span>
-    <span aria-hidden="true" id="word">markets</span>
-  </p>
-
   <p class="muted">georgia tech '29 / finance, analytics &amp; econ</p>
 
-  <p>I'm into markets, energy, and AI, and always down to talk about any of them.</p>
+  <p id="into">
+    I'm into <button class="word" type="button" aria-expanded="false" aria-controls="about-markets">markets</button>,
+    <button class="word" type="button" aria-expanded="false" aria-controls="about-energy">energy</button>, and
+    <button class="word" type="button" aria-expanded="false" aria-controls="about-AI">AI</button>, and always down to talk about any of them.
+  </p>
+
+  <!-- the notes for those three words. this strip is always there, so a note
+       opens into empty space and never lands on top of anything -->
+  <div id="notes">
+    <div class="pop" id="about-markets">
+      covering oil, gas &amp; pipelines for a $3.0M student fund<br>
+      <a href="experience.html">experience</a>
+    </div>
+    <div class="pop" id="about-energy">
+      built a model of AI's natural gas demand; the pick was Energy Transfer<br>
+      <a href="projects.html">projects</a>
+    </div>
+    <div class="pop" id="about-AI">
+      researching how AI models act as investors<br>
+      <a href="experience.html">experience</a>
+    </div>
+  </div>
 
   <p class="links">
     <a id="email" href="mailto:akshat.anandforbusiness@gmail.com">email</a>
@@ -46,7 +60,7 @@
     <a href="https://github.com/akshat-anand-develops">github</a>
   </p>
 
-  <!-- home.js fills in the time and whether the nyse is open -->
+  <!-- home.js fills in the time -->
   <p class="muted" id="clock">atlanta</p>
 
   <footer>

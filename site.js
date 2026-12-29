@@ -278,6 +278,54 @@ if (jobLists.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) 
 }
 
 
+// ---- shelf page ----
+
+// books and records: hover with a mouse. on a phone the first tap picks one up,
+// and a second tap opens it
+const shelfItems = [...document.querySelectorAll('.books li, .crate li')];
+
+function pickUp(item) {
+  shelfItems.forEach((other) => other.classList.toggle('open', other === item));
+  if (!item) return;
+
+  // center the note over the item, without going off the side
+  const note = item.querySelector('.about');
+  const box = item.getBoundingClientRect();
+  const phone = matchMedia('(max-width: 600px)').matches;
+  const room = phone
+    ? item.closest('.scroller').getBoundingClientRect()
+    : { left: 10, right: document.documentElement.clientWidth - 10 };
+  const left = box.left + (box.width - note.offsetWidth) / 2;
+  const most = room.right - note.offsetWidth;
+  note.style.left = `${Math.max(room.left, Math.min(left, most)) - box.left}px`;
+}
+
+shelfItems.forEach((item) => {
+  const link = item.querySelector('a');
+  item.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') pickUp(item);
+  });
+  item.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') pickUp(null);
+  });
+  link.addEventListener('focus', () => {
+    if (link.matches(':focus-visible')) pickUp(item);
+  });
+  link.addEventListener('blur', () => pickUp(null));
+  link.addEventListener('click', (event) => {
+    if (event.pointerType !== 'touch' || item.classList.contains('open')) return;
+    event.preventDefault();
+    pickUp(item);
+  });
+});
+
+if (shelfItems.length) {
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.books li, .crate li')) pickUp(null);
+  });
+}
+
+
 // ---- projects page ----
 
 // hover a project name: its picture floats along next to the mouse
