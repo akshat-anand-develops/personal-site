@@ -227,7 +227,121 @@ if (marks.length) {
 }
 
 
+// the rail: gold fills down each list as you scroll
+const jobLists = [...document.querySelectorAll('.jobs')];
+
+if (jobLists.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const onScreen = new Set();
+  let waiting = false;
+
+  const fillRails = () => {
+    waiting = false;
+    const canScroll = document.documentElement.scrollHeight - innerHeight;
+    const progress = canScroll > 1 ? Math.min(1, Math.max(0, scrollY / canScroll)) : 1;
+
+    // the gold reaches down to the middle of the screen. on a short page the
+    // last entries never get up that far, so the line slides down from the
+    // middle as you scroll, just enough to finish at the end of the page
+    const end = jobLists.at(-1).getBoundingClientRect().bottom + scrollY;
+    const missing = Math.max(0, end - (canScroll + innerHeight / 2));
+    const reach = innerHeight / 2 + missing * progress;
+
+    onScreen.forEach((list) => {
+      const box = list.getBoundingClientRect();
+      const fill = progress > 0.995 ? 1 : (reach - box.top) / box.height;
+      list.style.setProperty('--fill', Math.min(1, Math.max(0, fill)));
+      for (const job of list.children) {
+        job.classList.toggle('passed', progress > 0.995 || job.getBoundingClientRect().top + 13 <= reach);
+      }
+    });
+  };
+
+  const askForFill = () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(fillRails);
+  };
+
+  // only lists on or near the screen get updated
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) onScreen.add(target);
+      else onScreen.delete(target);
+    });
+    askForFill();
+  }, { rootMargin: '50% 0px' });
+
+  jobLists.forEach((list) => watcher.observe(list));
+  addEventListener('scroll', askForFill, { passive: true });
+  // a new window size, or a note opening on a phone, changes the page height
+  new ResizeObserver(askForFill).observe(document.body);
+}
+
+
 // ---- projects page ----
+
+// hover a project name: its picture floats along next to the mouse
+const projectNames = document.querySelectorAll('.projects strong');
+
+if (projectNames.length) {
+  const preview = document.createElement('div');
+  preview.id = 'preview';
+  preview.setAttribute('aria-hidden', 'true');
+  preview.innerHTML = '<img alt="">';
+  document.body.append(preview);
+
+  const picture = preview.firstChild;
+  const lag = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0.15;
+  let x = 0;
+  let y = 0;
+  let toX = 0;
+  let toY = 0;
+  let moving = false;
+
+  const aim = (event, name) => {
+    const line = name.getBoundingClientRect();
+    const height = preview.offsetHeight + 14; // a bit extra for the tilt
+    toX = Math.min(event.clientX + 20, innerWidth - 300);
+    toY = Math.max(event.clientY + 20, line.bottom + 6);
+    // no room below? go above the line instead
+    if (toY + height > innerHeight && line.top - height - 10 > 0) toY = line.top - height - 10;
+  };
+
+  const place = () => { preview.style.transform = `translate(${x}px, ${y}px)`; };
+
+  const follow = () => {
+    x += (toX - x) * lag;
+    y += (toY - y) * lag;
+    place();
+    moving = Math.abs(toX - x) + Math.abs(toY - y) > 0.3;
+    if (moving) requestAnimationFrame(follow);
+  };
+
+  projectNames.forEach((name) => {
+    const thumb = name.closest('li').querySelector('.thumb');
+    if (!thumb) return;
+
+    name.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const { naturalWidth, naturalHeight } = thumb.querySelector('img');
+      picture.style.aspectRatio = `${naturalWidth} / ${naturalHeight}`;
+      picture.src = thumb.href;
+      aim(event, name);
+      x = toX;
+      y = toY;
+      place();
+      preview.classList.add('on');
+    });
+    name.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      aim(event, name);
+      if (moving) return;
+      moving = true;
+      requestAnimationFrame(follow);
+    });
+    name.addEventListener('pointerleave', () => preview.classList.remove('on'));
+  });
+}
 
 // click a thumbnail: open the full image. click anywhere or press escape to close
 const viewer = document.getElementById('viewer');

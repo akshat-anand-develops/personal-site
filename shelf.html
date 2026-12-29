@@ -31,18 +31,42 @@
   <!-- to add a take, type it between <span class="take"> and </span> -->
 
   <h2 class="muted">reading</h2>
-  <ul>
+
+  <!-- each spine: a color (green, navy, burgundy, charcoal, tan),
+       a width (44 to 56px), and a height (180 to 240px) -->
+  <ul class="spines">
     <li>
-      <a href="https://substack.com/@davidmrubenstein">At Bat</a> — David Rubenstein
-      <span class="take"></span>
+      <a class="spine green" style="--w: 52px; --h: 206px" href="https://substack.com/@davidmrubenstein">
+        <span class="title">At Bat <small>David Rubenstein</small></span>
+        <span class="about" aria-hidden="true">
+          At Bat<br>
+          David Rubenstein<br>
+          substack.com/@davidmrubenstein
+          <span class="take"></span>
+        </span>
+      </a>
     </li>
     <li>
-      <a href="https://substack.com/@businesscaseweekly">Business Case Weekly</a> (newsletter)
-      <span class="take"></span>
+      <a class="spine burgundy" style="--w: 56px; --h: 238px" href="https://substack.com/@businesscaseweekly">
+        <span class="title">Business Case Weekly <small>newsletter</small></span>
+        <span class="about" aria-hidden="true">
+          Business Case Weekly<br>
+          newsletter<br>
+          substack.com/@businesscaseweekly
+          <span class="take"></span>
+        </span>
+      </a>
     </li>
     <li>
-      <a href="https://sungjoo.substack.com/">Sungjoo</a> (substack)
-      <span class="take"></span>
+      <a class="spine navy" style="--w: 46px; --h: 184px" href="https://sungjoo.substack.com/">
+        <span class="title">Sungjoo <small>substack</small></span>
+        <span class="about" aria-hidden="true">
+          Sungjoo<br>
+          substack<br>
+          sungjoo.substack.com
+          <span class="take"></span>
+        </span>
+      </a>
     </li>
   </ul>
 

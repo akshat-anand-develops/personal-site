@@ -8,6 +8,7 @@
   --line: #46505b;
   --pick: #28303a;
   --tile: #20262d;
+  --rail: #b3a369;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
@@ -263,6 +264,72 @@ li {
   margin-bottom: 4px;
 }
 
+/* experience: the rail down the left side. site.js sets --fill (0 to 1) as you
+   scroll, and adds .passed to an entry once it's gone by */
+.jobs {
+  --rail-x: -22px;
+  --rail-w: 1px;
+  --dot: 6px;
+  position: relative;
+}
+
+.jobs::before,
+.jobs::after {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  bottom: 0;
+  left: calc(var(--rail-x) - var(--rail-w) / 2);
+  width: var(--rail-w);
+  background: var(--line);
+}
+
+.jobs::after {
+  bottom: auto;
+  height: calc((100% - 0.8em) * var(--fill, 0));
+  background: var(--rail);
+}
+
+.jobs li::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(0.8em - var(--dot) / 2);
+  left: calc(var(--rail-x) - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.jobs li.passed::after {
+  background: var(--rail);
+}
+
+@media (max-width: 760px) {
+  .jobs {
+    --rail-x: -11px;
+    --dot: 5px;
+  }
+}
+
+/* half a pixel only exists on sharp screens, which is every phone */
+@media (max-width: 760px) and (min-resolution: 2dppx) {
+  .jobs {
+    --rail-w: 0.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jobs::after {
+    height: calc(100% - 0.8em);
+  }
+
+  .jobs li::after {
+    background: var(--rail);
+  }
+}
+
 /* experience: the little numbers and their notes */
 .jobs li {
   position: relative;
@@ -321,6 +388,125 @@ li {
   }
 }
 
+/* shelf: books standing on a shelf */
+.spines {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  margin-top: 28px;
+  padding: 0 10px;
+  border-bottom: 2px solid var(--line);
+}
+
+.spines li {
+  position: relative;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+/* so the note isn't behind a taller book */
+.spines li:hover,
+.spines li:focus-within {
+  z-index: 1;
+}
+
+.spine {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 2px 2px 0 0;
+  color: #d9dcdf;
+}
+
+.green { background: #2c4638; }
+.navy { background: #293b5a; }
+.burgundy { background: #582d37; }
+.charcoal { background: #3b4046; }
+.tan { background: #a08c6a; color: #1b1a17; }
+
+/* the bands near the top and bottom of a cover */
+.spine::before {
+  content: "";
+  position: absolute;
+  inset: 9px 0;
+  border: solid currentColor;
+  border-width: 1px 0;
+  opacity: 0.25;
+}
+
+/* title and author, reading bottom to top */
+.title {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 18px 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: var(--w);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.title small {
+  font-size: 10.5px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.about {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 8px);
+  left: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .spines li:hover .spine,
+  .spine:focus-visible {
+    transform: translateY(-10px);
+  }
+
+  /* still clickable in the gap under a lifted book */
+  .spines li:hover .spine::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 -10px;
+  }
+}
+
+@media (hover: hover) and (min-width: 601px) {
+  .spines li:hover .about,
+  .spine:focus-visible .about {
+    display: block;
+  }
+}
+
+/* phones: one row, swipe sideways if the books don't fit */
+@media (hover: none), (max-width: 600px) {
+  .spines {
+    margin-top: 8px;
+    padding-top: 12px;
+    overflow-x: auto;
+  }
+}
+
 /* shelf: my one-line take, hidden until there is one */
 .take {
   display: block;
@@ -348,6 +534,33 @@ li {
 
 .thumb:hover img {
   border-color: var(--muted);
+}
+
+/* the picture that follows the mouse on a project name */
+#preview {
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 280px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+#preview.on {
+  opacity: 1;
+}
+
+#preview img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transform: rotate(2.5deg);
+  transform-origin: top left;
 }
 
 /* full-size image */
@@ -479,6 +692,10 @@ footer {
     transition: background-size 0.25s ease-out;
   }
 
+  .spine {
+    transition: transform 0.2s ease-out;
+  }
+
   /* each section fades in and rises, 60ms after the one before it */
   h1,
   h2,
@@ -495,6 +712,14 @@ footer {
   body > :nth-child(6) { animation-delay: 0.24s; }
   body > :nth-child(7) { animation-delay: 0.3s; }
   body > :nth-child(8) { animation-delay: 0.36s; }
+
+  .jobs::after {
+    transition: height 0.25s ease-out;
+  }
+
+  .jobs li::after {
+    transition: background 0.25s;
+  }
 
   .projects li:nth-child(1) { animation-delay: 0.06s; }
   .projects li:nth-child(2) { animation-delay: 0.12s; }
@@ -517,7 +742,7 @@ footer {
     position: absolute;
     top: 3px;
     bottom: 3px;
-    left: -12px;
+    left: -10px;
     width: 2px;
     background: #b3a369;
     opacity: 0;
@@ -531,6 +756,15 @@ footer {
 
   .jobs li:hover::before {
     opacity: 1;
+  }
+
+  /* the dot stays on the rail while the row moves */
+  .jobs li::after {
+    transition: transform 0.2s ease-out, background 0.25s;
+  }
+
+  .jobs li:hover::after {
+    transform: translateX(-4px);
   }
 }
 
@@ -546,6 +780,7 @@ footer {
   --line: #4a4a4a;
   --pick: #3a2500;
   --tile: #1c1c1c;
+  --rail: #ff9f1c;
   --mono: ui-monospace, Menlo, Consolas, "Courier New", monospace;
 }
 
@@ -630,10 +865,27 @@ footer {
 /* square corners */
 .terminal .thumb img,
 .terminal .note,
+.terminal .about,
+.terminal .spine,
+.terminal #preview img,
 .terminal #viewer img,
 .terminal #menu,
 .terminal #menu li {
   border-radius: 0;
+}
+
+.terminal .spine {
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  color: var(--text);
+}
+
+.terminal .title {
+  font-size: 11px;
+}
+
+.terminal .title small {
+  font-size: 9px;
 }
 
 /* no underlines, a ">" on hover instead. it sits in the space before the link */
@@ -647,7 +899,7 @@ footer {
   background: none;
 }
 
-.terminal a:not(.thumb):hover::before,
+.terminal a:not(.thumb, .spine):hover::before,
 .terminal #terminal:hover::before {
   content: ">";
   position: absolute;
